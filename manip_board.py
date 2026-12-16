@@ -38,4 +38,4 @@ def move_piece(selected_piece):
         board[old_row][old_col] = "."
         selected_piece[0] = row
         selected_piece[1] = col
-        print("Moved Piece: ",piece_name)
+        return piece_name
