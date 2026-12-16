@@ -1,12 +1,12 @@
 board = [
+    ["r", "n", "b", "k", "q", "b", "n", "r"],
+    ["p", "p", "p", "p", "p", "p", "p", "p"],
     [".", ".", ".", ".", ".", ".", ".", "."],
     [".", ".", ".", ".", ".", ".", ".", "."],
     [".", ".", ".", ".", ".", ".", ".", "."],
     [".", ".", ".", ".", ".", ".", ".", "."],
-    [".", ".", ".", ".", ".", ".", ".", "."],
-    [".", ".", ".", ".", ".", ".", ".", "."],
-    [".", ".", ".", ".", ".", ".", ".", "."],
-    ["X", ".", ".", ".", ".", ".", ".", "."],
+    ["P", "P", "P", "P", "P", "P", "P", "P"],
+    ["R", "N", "B", "Q", "K", "B", "N", "R"],
 ]
 
 def print_board():
@@ -16,20 +16,26 @@ def print_board():
         print ()
      print("= = = = = = = = = = = =")
 
-def move_piece(piece_loc):
-    uinput = False
+def select_piece():                                                #selects piece, prints cords
+    x = int(input("x: "))
+    y = int (input("y: "))
+    if 1 <= x <= 8 and 1 <= y <= 8:
+        row = 8 - y
+        col = x - 1
+        print("Selected Piece: ",board[row][col])
+        print ("Piece Location: ", x, ",", y)
+        return [row, col]
 
-    while uinput == False:                  #user inputs coords for piece
-        x = int(input("x: "))
-        y = int (input("y: "))
-        if 1 <= x <= 8 and 1 <= y <= 8:                                #change old position to .
-            old_row, old_col = piece_loc[0], piece_loc[1]
-            board[old_row][old_col] = "."
-            
-            new_row = 8 - y                                            #move to new position
-            new_col = x - 1
-            board[new_row][new_col] = "X"
-
-            piece_loc[0] = new_row                                      #update piece location
-            piece_loc[1] = new_col
-            break
+def move_piece(selected_piece):
+    x = int(input("Target X: "))
+    y = int (input("Target Y: "))
+    if 1 <= x <= 8 and 1 <= y <= 8:
+        old_row, old_col = selected_piece[0], selected_piece[1]
+        row = 8 - y
+        col = x - 1
+        piece_name = board[old_row][old_col]
+        board[row][col] = piece_name
+        board[old_row][old_col] = "."
+        selected_piece[0] = row
+        selected_piece[1] = col
+        print("Moved Piece: ",piece_name)
