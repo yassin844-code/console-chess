@@ -1,13 +1,25 @@
 from manip_board import move_piece, print_board, select_piece
 
-game_over = False
+def get_coords(prompt):
+    while True:
+        x = int(input(f"{prompt}Select X (1-8): "))
+        y = int(input(f"{prompt}Select Y (1-8): "))
+        if 1 <= x <= 8 and 1 <= y <= 8:
+            return 8 - y, x - 1
+        print("Out of bounds")
 
-while game_over == False:
+
+while True:
     
     print_board()
 
-    selected_piece = select_piece()
+    sel_row, sel_col = get_coords("Select Piece, ")
+    piece_name = select_piece(sel_row, sel_col)
+    print("Selected Piece: ", piece_name)
 
-    moved_piece = move_piece(selected_piece)
+    if piece_name == "P":
+        
 
-    print("Moved Piece: ",moved_piece)
+    tar_row, tar_col = get_coords("Target Piece, ")
+    target_piece = move_piece(sel_row, sel_col, tar_row, tar_col)
+    print("Moved ", target_piece)

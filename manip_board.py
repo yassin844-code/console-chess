@@ -1,5 +1,5 @@
 board = [
-    ["r", "n", "b", "k", "q", "b", "n", "r"],
+    ["r", "n", "b", "q", "k", "b", "n", "r"],
     ["p", "p", "p", "p", "p", "p", "p", "p"],
     [".", ".", ".", ".", ".", ".", ".", "."],
     [".", ".", ".", ".", ".", ".", ".", "."],
@@ -16,26 +16,11 @@ def print_board():
         print ()
      print("= = = = = = = = = = = =")
 
-def select_piece():                                                #selects piece, prints cords
-    x = int(input("x: "))
-    y = int (input("y: "))
-    if 1 <= x <= 8 and 1 <= y <= 8:
-        row = 8 - y
-        col = x - 1
-        print("Selected Piece: ",board[row][col])
-        print ("Piece Location: ", x, ",", y)
-        return [row, col]
+def select_piece(sel_row, sel_col):                                                #selects piece, prints cords
+        return board[sel_row][sel_col]
 
-def move_piece(selected_piece):
-    x = int(input("Target X: "))
-    y = int (input("Target Y: "))
-    if 1 <= x <= 8 and 1 <= y <= 8:
-        old_row, old_col = selected_piece[0], selected_piece[1]
-        row = 8 - y
-        col = x - 1
-        piece_name = board[old_row][old_col]
-        board[row][col] = piece_name
-        board[old_row][old_col] = "."
-        selected_piece[0] = row
-        selected_piece[1] = col
-        return piece_name
+def move_piece(sel_row, sel_col, tar_row, tar_col):                         #reads new cords, renames it to the new piece
+    piece_name = board[sel_row][sel_col]
+    board[tar_row][tar_col] = piece_name
+    board[sel_row][sel_col] = "."
+    return piece_name
